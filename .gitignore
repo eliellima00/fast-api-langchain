@@ -1,0 +1,22 @@
+# env
+.env
+
+# Logs
+*.log
+
+# Diretórios de build
+build/
+dist/
+
+# Arquivos temporários
+*.tmp
+*.swp
+*.DS_Store
+
+# Configurações do editor
+.vscode/
+.idea/
+
+# Cache do Poetry / Pip
+poetry.lock
+pip-wheel-metadata/
