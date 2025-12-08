@@ -2,9 +2,11 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from models.schemas import ChatRequest, ChatResponse
 from services.chat_service import ChatService
+from services.excel_to_pydantic_list import ExcelToPydanticList
 from dotenv import load_dotenv
 import logging
 from config import config
+import json
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -34,13 +36,15 @@ async def root():
 @app.post("/chat", response_model=ChatResponse)
 async def processar_chat(request: ChatRequest):
     """Rota principal: Recebe mensagem e dados, retorna resposta"""
+    reservasClientes = ExcelToPydanticList('data/vw_reserva_pedidos.xlsx')
+    json_saida = [r.model_dump() for r in reservasClientes]
 
     try: 
         logger.info(f"Mensagem recebida: {request.mensagem}") 
 
         resposta = chat_service.processar_mensagem(
             mensagem=request.mensagem,
-            dados_cliente=request.dados_cliente
+            dados_cliente=json_saida,
         )
 
         logger.info("Resposta gerada com sucesso")
